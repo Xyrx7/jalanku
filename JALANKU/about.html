@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tentang Kami — JALANKU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .about-shell {
+    max-width: 760px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 48px 20px 64px;
+  }
+
+  .about-head {
+    margin-bottom: 32px;
+  }
+
+  .about-head h1 {
+    font-size: 2rem;
+    margin-bottom: 12px;
+  }
+
+  .about-head p {
+    color: var(--text-dim);
+    font-size: 0.96rem;
+    max-width: 560px;
+  }
+
+  .about-block {
+    margin-bottom: 28px;
+  }
+
+  .about-block h2 {
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+    color: var(--accent);
+  }
+
+  .about-block p {
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+
+  .name-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .name-row {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+  }
+
+  .name-letter {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--accent);
+    width: 28px;
+    flex-shrink: 0;
+  }
+
+  .name-word {
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+
+  .name-word span {
+    color: var(--text-faint);
+    font-size: 0.85rem;
+  }
+
+  .value-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 700px) {
+    .value-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .value-card {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+
+  .value-card h3 {
+    font-size: 0.94rem;
+    margin-bottom: 6px;
+  }
+
+  .value-card p {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<div class="page">
+  <div id="navbarMount"></div>
+
+  <main class="about-shell">
+    <div class="about-head">
+      <h1>Tentang JALANKU</h1>
+      <p>JALANKU — Jaringan Aspirasi Layanan Infrastruktur Kota Medan — adalah kanal pelaporan infrastruktur yang menghubungkan warga langsung dengan petugas terkait di Kota Medan.</p>
+    </div>
+
+    <div class="about-block">
+      <h2>Apa itu JALANKU?</h2>
+      <p>JALANKU dibuat agar warga Kota Medan punya satu tempat yang jelas dan cepat untuk melaporkan masalah infrastruktur di sekitar mereka — mulai dari jalan berlubang, lampu jalan yang mati, drainase tersumbat, hingga trotoar yang rusak. Setiap laporan diteruskan ke petugas untuk ditinjau dan ditindaklanjuti, dengan status yang bisa dipantau secara transparan oleh siapa pun.</p>
+    </div>
+
+    <div class="about-block">
+      <h2>Arti nama JALANKU</h2>
+      <div class="name-breakdown">
+        <div class="name-row">
+          <span class="name-letter">J</span>
+          <span class="name-word">Jaringan <span>— menghubungkan warga dan petugas dalam satu sistem</span></span>
+        </div>
+        <div class="name-row">
+          <span class="name-letter">A</span>
+          <span class="name-word">Aspirasi <span>— menyalurkan suara dan keluhan warga</span></span>
+        </div>
+        <div class="name-row">
+          <span class="name-letter">L</span>
+          <span class="name-word">Layanan <span>— tindak lanjut nyata dari petugas kota</span></span>
+        </div>
+        <div class="name-row">
+          <span class="name-letter">A/N</span>
+          <span class="name-word">Infrastruktur <span>— fokus pada jalan, lampu, drainase, dan trotoar</span></span>
+        </div>
+        <div class="name-row">
+          <span class="name-letter">KU</span>
+          <span class="name-word">Kota Medan <span>— wilayah layanan yang dilayani saat ini</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-block">
+      <h2>Bagaimana laporan ditangani?</h2>
+      <p>Laporan yang masuk akan masuk ke dashboard petugas kota untuk divalidasi. Petugas dapat menandai laporan sebagai sedang diproses, selesai, atau ditolak dengan alasan tertentu. Anda akan menerima notifikasi setiap kali status laporan Anda berubah, dan dapat melihat seluruh riwayat laporan publik di halaman Daftar Laporan.</p>
+    </div>
+
+    <div class="about-block">
+      <h2>Nilai yang kami pegang</h2>
+      <div class="value-grid">
+        <div class="value-card">
+          <h3>Transparan</h3>
+          <p>Status setiap laporan dapat dipantau publik, bukan hanya oleh pelapor.</p>
+        </div>
+        <div class="value-card">
+          <h3>Cepat</h3>
+          <p>Laporan langsung tersalur ke petugas tanpa proses berlapis.</p>
+        </div>
+        <div class="value-card">
+          <h3>Mudah diakses</h3>
+          <p>Tanpa perlu akun, warga bisa melapor hanya dengan mengisi form singkat.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">JALANKU — Jaringan Aspirasi Layanan Infrastruktur Kota Medan</footer>
+</div>
+
+<script src="app.js"></script>
+<script>
+  seedDemoDataIfEmpty();
+  seedAnnouncementsIfEmpty();
+  buildNavbar("about");
+</script>
+</body>
+</html>

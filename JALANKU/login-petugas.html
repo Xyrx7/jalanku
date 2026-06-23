@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Login Petugas — JALANKU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .login-shell {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+  }
+
+  .login-box {
+    max-width: 380px;
+    width: 100%;
+  }
+
+  .login-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-glow);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  .login-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .error-msg {
+    color: var(--danger);
+    font-size: 0.85rem;
+    margin-top: -6px;
+    margin-bottom: 14px;
+    display: none;
+  }
+
+  .error-msg.show {
+    display: block;
+  }
+
+  .demo-hint {
+    margin-top: 18px;
+    padding: 12px 14px;
+    background: var(--bg-soft);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.78rem;
+    color: var(--text-faint);
+  }
+
+  .demo-hint b {
+    color: var(--text-dim);
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<div class="page">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </span>
+        JALANKU
+      </a>
+      <div class="topbar-actions">
+        <span class="topbar-tag">Portal Petugas</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="login-shell">
+    <div class="login-box panel">
+      <div class="login-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg>
+      </div>
+      <h1 class="section-title">Login Petugas</h1>
+      <p class="section-sub">Masuk untuk meninjau dan memvalidasi laporan warga.</p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Masukkan username" required autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Masukkan password" required autocomplete="current-password" />
+        </div>
+        <div class="error-msg" id="errorMsg">Username atau password salah.</div>
+        <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+      </form>
+
+      <div class="demo-hint">
+        <b>Demo:</b> username <code>petugas</code> · password <code>medan123</code>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">JALANKU — Jaringan Aspirasi Layanan Infrastruktur Kota Medan</footer>
+</div>
+
+<script src="app.js"></script>
+<script>
+  // If already logged in, skip straight to dashboard
+  if (isPetugasLoggedIn()) {
+    window.location.href = "dashboard-petugas.html";
+  }
+
+  const loginForm = document.getElementById("loginForm");
+  const errorMsg = document.getElementById("errorMsg");
+
+  loginForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (loginPetugas(username, password)) {
+      window.location.href = "dashboard-petugas.html";
+    } else {
+      errorMsg.classList.add("show");
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Buat Laporan — JALANKU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .lapor-shell {
+    max-width: 640px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 32px 20px 60px;
+  }
+
+  .breadcrumb {
+    font-size: 0.82rem;
+    color: var(--text-faint);
+    margin-bottom: 18px;
+  }
+
+  .breadcrumb a {
+    color: var(--text-dim);
+  }
+
+  .success-box {
+    text-align: center;
+    padding: 20px 10px;
+  }
+
+  .success-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: rgba(77, 219, 142, 0.12);
+    border: 1px solid rgba(77, 219, 142, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--success);
+  }
+
+  .success-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .ticket-box {
+    background: var(--bg-soft);
+    border: 1px dashed var(--panel-border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin: 18px 0;
+  }
+
+  .ticket-id {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .success-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .success-actions .btn {
+    flex: 1;
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<div class="page">
+  <div id="navbarMount"></div>
+
+  <main class="lapor-shell">
+    <p class="breadcrumb"><a href="home.html">Beranda</a> / Buat Laporan</p>
+
+
+    <!-- FORM VIEW -->
+    <div id="formView" class="panel">
+      <h1 class="section-title">Laporkan masalah infrastruktur</h1>
+      <p class="section-sub">Isi data di bawah secepat mungkin. Laporan akan diteruskan ke petugas terkait di kecamatan Anda.</p>
+
+      <form id="laporForm">
+        <div class="field">
+          <label>Kategori Kerusakan</label>
+          <div class="category-grid" id="categoryGrid"></div>
+          <input type="hidden" id="kategori" required />
+        </div>
+
+        <div class="field">
+          <label for="kecamatan">Kecamatan</label>
+          <select id="kecamatan" required>
+            <option value="" disabled selected>Pilih kecamatan</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="alamat">Alamat / Titik Lokasi</label>
+          <input type="text" id="alamat" placeholder="Contoh: Jl. Gatot Subroto, depan SPBU" required />
+        </div>
+
+        <div class="field">
+          <label for="deskripsi">Deskripsi Masalah</label>
+          <textarea id="deskripsi" placeholder="Jelaskan kondisi kerusakan secara singkat" required></textarea>
+        </div>
+
+        <div class="field">
+          <label>Foto Kerusakan <span style="color:var(--text-faint); font-weight:400;">(opsional, maks. 3)</span></label>
+          <div class="upload-zone" id="uploadZone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            <div>Klik untuk unggah foto</div>
+            <div class="hint">JPG/PNG, maksimal 3 foto</div>
+          </div>
+          <input type="file" id="fotoInput" accept="image/*" multiple class="sr-only" />
+          <div class="photo-preview-grid" id="photoPreviewGrid"></div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="nama">Nama Anda</label>
+            <input type="text" id="nama" placeholder="Nama lengkap" required />
+          </div>
+          <div class="field">
+            <label for="kontak">Nomor Kontak</label>
+            <input type="tel" id="kontak" placeholder="08xxxxxxxxxx" required />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Kirim Laporan</button>
+      </form>
+    </div>
+
+    <!-- SUCCESS VIEW -->
+    <div id="successView" class="panel" style="display:none;">
+      <div class="success-box">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h2 class="section-title">Laporan terkirim</h2>
+        <p class="section-sub" style="margin-bottom:0;">Simpan nomor tiket ini untuk melacak status laporan Anda.</p>
+        <div class="ticket-box">
+          <div class="ticket-id" id="ticketIdDisplay">MDN-2026-0000</div>
+        </div>
+        <div class="success-actions">
+          <a href="daftar-laporan.html" class="btn btn-ghost">Lihat Daftar Laporan</a>
+          <a href="lapor.html" class="btn btn-primary">Buat Laporan Lain</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">JALANKU — Jaringan Aspirasi Layanan Infrastruktur Kota Medan</footer>
+</div>
+
+<script src="app.js"></script>
+<script>
+  seedDemoDataIfEmpty();
+  seedAnnouncementsIfEmpty();
+  buildNavbar("lapor");
+
+  // Populate kecamatan dropdown
+  const kecamatanSelect = document.getElementById("kecamatan");
+  KECAMATAN_MEDAN.forEach((k) => {
+    const opt = document.createElement("option");
+    opt.value = k;
+    opt.textContent = k;
+    kecamatanSelect.appendChild(opt);
+  });
+
+  // Build category picker
+  const categoryGrid = document.getElementById("categoryGrid");
+  const kategoriInput = document.getElementById("kategori");
+  KATEGORI_LAPORAN.forEach((kat) => {
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = "category-option";
+    el.dataset.value = kat.id;
+    el.innerHTML = `${iconSvg(kat.icon)}<span>${kat.label}</span>`;
+    el.addEventListener("click", () => {
+      document.querySelectorAll(".category-option").forEach((o) => o.classList.remove("active"));
+      el.classList.add("active");
+      kategoriInput.value = kat.id;
+    });
+    categoryGrid.appendChild(el);
+  });
+
+  // Photo upload handling
+  const uploadZone = document.getElementById("uploadZone");
+  const fotoInput = document.getElementById("fotoInput");
+  const photoPreviewGrid = document.getElementById("photoPreviewGrid");
+  let photoData = [];
+
+  uploadZone.addEventListener("click", () => fotoInput.click());
+
+  fotoInput.addEventListener("change", (e) => {
+    const files = Array.from(e.target.files).slice(0, 3 - photoData.length);
+    files.forEach((file) => {
+      if (photoData.length >= 3) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        photoData.push(ev.target.result);
+        renderPhotoPreviews();
+      };
+      reader.readAsDataURL(file);
+    });
+    fotoInput.value = "";
+  });
+
+  function renderPhotoPreviews() {
+    photoPreviewGrid.innerHTML = "";
+    photoData.forEach((src, i) => {
+      const div = document.createElement("div");
+      div.className = "photo-preview";
+      div.innerHTML = `<img src="${src}" alt="Foto ${i + 1}" /><button type="button" class="remove" data-i="${i}">&times;</button>`;
+      photoPreviewGrid.appendChild(div);
+    });
+    photoPreviewGrid.querySelectorAll(".remove").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        photoData.splice(Number(btn.dataset.i), 1);
+        renderPhotoPreviews();
+      });
+    });
+    uploadZone.style.display = photoData.length >= 3 ? "none" : "block";
+  }
+
+  // Form submit
+  const laporForm = document.getElementById("laporForm");
+  laporForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    if (!kategoriInput.value) {
+      showToast("Pilih kategori kerusakan terlebih dahulu");
+      return;
+    }
+
+    const ticketId = generateTicketId();
+    const now = new Date().toISOString();
+
+    const report = {
+      id: ticketId,
+      kategori: kategoriInput.value,
+      kecamatan: kecamatanSelect.value,
+      alamat: document.getElementById("alamat").value.trim(),
+      deskripsi: document.getElementById("deskripsi").value.trim(),
+      nama: document.getElementById("nama").value.trim(),
+      kontak: document.getElementById("kontak").value.trim(),
+      foto: photoData,
+      status: "baru",
+      catatan: "",
+      createdAt: now,
+      updatedAt: now,
+    };
+
+    addReport(report);
+    addMyTicket(ticketId);
+
+    document.getElementById("formView").style.display = "none";
+    document.getElementById("successView").style.display = "block";
+    document.getElementById("ticketIdDisplay").textContent = ticketId;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+</body>
+</html>

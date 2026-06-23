@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JALANKU — Beranda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 56px 20px 50px;
+    border-bottom: 1px solid var(--panel-border);
+  }
+
+  .hero-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  @media (max-width: 820px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.76rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    border: 1px solid var(--accent-glow);
+    background: var(--accent-soft);
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 18px;
+  }
+
+  .hero-eyebrow::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent-glow);
+  }
+
+  .hero h1 {
+    font-size: clamp(1.9rem, 4.2vw, 2.7rem);
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 .hl {
+    color: var(--accent);
+  }
+
+  .hero p {
+    color: var(--text-dim);
+    font-size: 1rem;
+    max-width: 480px;
+    margin-bottom: 26px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 4/3;
+    border-radius: 18px;
+    border: 1px solid var(--panel-border);
+    background: var(--panel);
+    overflow: hidden;
+  }
+
+  .hero-visual svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .stats-section {
+    padding: 44px 20px;
+    border-bottom: 1px solid var(--panel-border);
+  }
+
+  .stats-grid {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  @media (max-width: 760px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .stat-block {
+    text-align: center;
+    padding: 18px 10px;
+  }
+
+  .stat-block .num {
+    font-family: var(--font-display);
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .stat-block .label {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  .how-section {
+    padding: 56px 20px;
+  }
+
+  .how-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+
+  .how-head {
+    text-align: center;
+    max-width: 520px;
+    margin: 0 auto 36px;
+  }
+
+  .how-head h2 {
+    font-size: 1.7rem;
+    margin-bottom: 10px;
+  }
+
+  .how-head p {
+    color: var(--text-dim);
+    font-size: 0.92rem;
+  }
+
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  @media (max-width: 760px) {
+    .how-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .how-card {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+
+  .how-step-num {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    color: var(--accent);
+    border: 1px solid var(--accent-glow);
+    background: var(--accent-soft);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+
+  .how-card h3 {
+    font-size: 1.02rem;
+    margin-bottom: 8px;
+  }
+
+  .how-card p {
+    color: var(--text-dim);
+    font-size: 0.86rem;
+  }
+
+  .cta-section {
+    padding: 50px 20px 64px;
+    text-align: center;
+  }
+
+  .cta-section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+  }
+
+  .cta-section p {
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    margin-bottom: 22px;
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<div class="page">
+  <div id="navbarMount"></div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="hero-eyebrow">Kota Medan · Smart City</span>
+          <h1>Lapor masalah jalan, <span class="hl">selesai lebih cepat.</span></h1>
+          <p>JALANKU menghubungkan warga dan petugas kota dalam satu kanal — lapor jalan rusak, lampu mati, atau drainase tersumbat langsung dari ponsel Anda.</p>
+          <div class="hero-actions">
+            <a href="lapor.html" class="btn btn-primary">Buat Laporan</a>
+            <a href="daftar-laporan.html" class="btn btn-ghost">Lihat Laporan Publik</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <svg viewBox="0 0 400 300" id="heroNetwork"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-section">
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-block">
+          <div class="num" id="statTotalLaporan">0</div>
+          <div class="label">Laporan Masuk</div>
+        </div>
+        <div class="stat-block">
+          <div class="num" id="statSelesai">0</div>
+          <div class="label">Laporan Selesai</div>
+        </div>
+        <div class="stat-block">
+          <div class="num">21</div>
+          <div class="label">Kecamatan Terhubung</div>
+        </div>
+        <div class="stat-block">
+          <div class="num">&lt; 24 jam</div>
+          <div class="label">Rata-rata Respon</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section">
+      <div class="how-inner">
+        <div class="how-head">
+          <h2>Cara kerjanya</h2>
+          <p>Tiga langkah sederhana dari laporan masuk hingga ditindaklanjuti petugas.</p>
+        </div>
+        <div class="how-grid">
+          <div class="how-card">
+            <div class="how-step-num">1</div>
+            <h3>Laporkan masalah</h3>
+            <p>Isi form singkat: kategori, lokasi, foto, dan deskripsi kerusakan infrastruktur di sekitar Anda.</p>
+          </div>
+          <div class="how-card">
+            <div class="how-step-num">2</div>
+            <h3>Petugas memvalidasi</h3>
+            <p>Laporan masuk ke dashboard petugas untuk ditinjau, diproses, atau diberi catatan tindak lanjut.</p>
+          </div>
+          <div class="how-card">
+            <div class="how-step-num">3</div>
+            <h3>Pantau statusnya</h3>
+            <p>Anda menerima notifikasi setiap kali status laporan berubah, dari diproses hingga selesai.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <h2>Lihat sesuatu yang perlu diperbaiki?</h2>
+      <p>Laporkan sekarang, bantu wujudkan infrastruktur Kota Medan yang lebih baik.</p>
+      <a href="lapor.html" class="btn btn-primary">Buat Laporan Sekarang</a>
+    </section>
+  </main>
+
+  <footer class="footer">JALANKU — Jaringan Aspirasi Layanan Infrastruktur Kota Medan</footer>
+</div>
+
+<script src="app.js"></script>
+<script>
+  seedDemoDataIfEmpty();
+  seedAnnouncementsIfEmpty();
+  buildNavbar("home");
+
+  const all = getReports();
+  document.getElementById("statTotalLaporan").textContent = all.length;
+  document.getElementById("statSelesai").textContent = all.filter(r => r.status === "selesai").length;
+
+  // Small ambient network visual in hero card
+  (function buildHeroNetwork() {
+    const svg = document.getElementById("heroNetwork");
+    const w = 400, h = 300;
+    const nodeCount = 10;
+    const nodes = [];
+    for (let i = 0; i < nodeCount; i++) {
+      nodes.push({ x: Math.random() * w, y: Math.random() * h });
+    }
+    let content = "";
+    nodes.forEach((n, i) => {
+      const others = nodes
+        .map((m, j) => ({ ...m, j, d: Math.hypot(n.x - m.x, n.y - m.y) }))
+        .filter((m) => m.j !== i)
+        .sort((a, b) => a.d - b.d)
+        .slice(0, 2);
+      others.forEach((o) => {
+        content += `<line x1="${n.x}" y1="${n.y}" x2="${o.x}" y2="${o.y}" stroke="#1ce3d8" stroke-width="1" opacity="0.22" />`;
+      });
+    });
+    nodes.forEach((n) => {
+      content += `<circle cx="${n.x}" cy="${n.y}" r="2.6" fill="#1ce3d8" opacity="0.6" />`;
+    });
+    svg.innerHTML = content;
+  })();
+</script>
+</body>
+</html>

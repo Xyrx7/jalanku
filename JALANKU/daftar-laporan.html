@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Daftar Laporan — JALANKU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .daftar-shell {
+    max-width: 760px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 32px 20px 60px;
+  }
+
+  .breadcrumb {
+    font-size: 0.82rem;
+    color: var(--text-faint);
+    margin-bottom: 18px;
+  }
+
+  .breadcrumb a {
+    color: var(--text-dim);
+  }
+
+  .page-head {
+    margin-bottom: 22px;
+  }
+
+  .search-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .search-row input {
+    flex: 1;
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<div class="page">
+  <div id="navbarMount"></div>
+
+  <main class="daftar-shell">
+    <p class="breadcrumb"><a href="home.html">Beranda</a> / Daftar Laporan</p>
+
+    <div class="page-head">
+      <h1 class="section-title">Laporan warga</h1>
+      <p class="section-sub" style="margin-bottom:0;">Pantau status seluruh laporan infrastruktur yang sudah masuk dari warga Kota Medan.</p>
+    </div>
+
+    <div class="search-row">
+      <input type="text" id="searchInput" placeholder="Cari nomor tiket, alamat, atau kata kunci..." />
+    </div>
+
+    <div class="filter-bar">
+      <select id="filterKategori">
+        <option value="">Semua kategori</option>
+      </select>
+      <select id="filterKecamatan">
+        <option value="">Semua kecamatan</option>
+      </select>
+      <select id="filterStatus">
+        <option value="">Semua status</option>
+        <option value="baru">Baru</option>
+        <option value="diproses">Diproses</option>
+        <option value="selesai">Selesai</option>
+        <option value="ditolak">Ditolak</option>
+      </select>
+    </div>
+
+    <div id="reportList" class="report-list"></div>
+
+    <div id="emptyState" class="empty-state" style="display:none;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h12" stroke-linecap="round"/></svg>
+      <h3>Belum ada laporan</h3>
+      <p>Laporan dari warga akan muncul di sini setelah dikirim.</p>
+    </div>
+  </main>
+
+  <footer class="footer">JALANKU — Jaringan Aspirasi Layanan Infrastruktur Kota Medan</footer>
+</div>
+
+<script src="app.js"></script>
+<script>
+  seedDemoDataIfEmpty();
+  seedAnnouncementsIfEmpty();
+  buildNavbar("daftar");
+
+  const filterKategori = document.getElementById("filterKategori");
+  KATEGORI_LAPORAN.forEach((k) => {
+    const opt = document.createElement("option");
+    opt.value = k.id;
+    opt.textContent = k.label;
+    filterKategori.appendChild(opt);
+  });
+
+  const filterKecamatan = document.getElementById("filterKecamatan");
+  KECAMATAN_MEDAN.forEach((k) => {
+    const opt = document.createElement("option");
+    opt.value = k;
+    opt.textContent = k;
+    filterKecamatan.appendChild(opt);
+  });
+
+  const reportListEl = document.getElementById("reportList");
+  const emptyStateEl = document.getElementById("emptyState");
+  const searchInput = document.getElementById("searchInput");
+  const filterStatus = document.getElementById("filterStatus");
+
+  function renderList() {
+    const all = getReports();
+    const q = searchInput.value.trim().toLowerCase();
+    const kat = filterKategori.value;
+    const kec = filterKecamatan.value;
+    const st = filterStatus.value;
+
+    const filtered = all.filter((r) => {
+      if (kat && r.kategori !== kat) return false;
+      if (kec && r.kecamatan !== kec) return false;
+      if (st && r.status !== st) return false;
+      if (q) {
+        const haystack = `${r.id} ${r.alamat} ${r.deskripsi} ${r.kecamatan}`.toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+      return true;
+    });
+
+    reportListEl.innerHTML = "";
+
+    if (filtered.length === 0) {
+      emptyStateEl.style.display = "block";
+      return;
+    }
+    emptyStateEl.style.display = "none";
+
+    filtered.forEach((r) => {
+      const card = document.createElement("div");
+      card.className = "report-card";
+
+      const thumb = r.foto && r.foto.length > 0
+        ? `<img class="report-thumb" src="${r.foto[0]}" alt="Foto laporan" />`
+        : `<div class="report-thumb-fallback">${iconSvg(KATEGORI_LAPORAN.find(k => k.id === r.kategori)?.icon || "other")}</div>`;
+
+      card.innerHTML = `
+        ${thumb}
+        <div class="report-body">
+          <div class="report-top">
+            <div>
+              <div class="report-title">${kategoriLabel(r.kategori)} — ${r.kecamatan}</div>
+              <div class="report-meta">${r.id} · ${formatTanggal(r.createdAt)}</div>
+            </div>
+            <span class="${statusBadgeClass(r.status)}">${statusLabel(r.status)}</span>
+          </div>
+          <div class="report-desc">${r.alamat}: ${r.deskripsi}</div>
+        </div>
+      `;
+      reportListEl.appendChild(card);
+    });
+  }
+
+  [searchInput, filterKategori, filterKecamatan, filterStatus].forEach((el) => {
+    el.addEventListener("input", renderList);
+    el.addEventListener("change", renderList);
+  });
+
+  renderList();
+</script>
+</body>
+</html>
